@@ -3,6 +3,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.google.devtools.ksp)
 }
 
 android {
@@ -29,12 +31,23 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures{
+        viewBinding = true
+    }
     kotlin.compilerOptions{
         jvmTarget.set(JvmTarget.JVM_11)
     }
 }
 
 dependencies {
+    implementation(project(":feature:movie_list:api"))
+    implementation(project(":core:domain"))
+
+    implementation(libs.koin.android)
+    ksp(libs.koin.ksp.compiler)
+    implementation(libs.coil)
+    implementation(libs.androidx.fragment.ktx)
+    implementation(libs.shimmer)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
