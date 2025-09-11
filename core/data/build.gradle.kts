@@ -42,6 +42,7 @@ dependencies {
 
     implementation(libs.koin.android)
     ksp(libs.koin.ksp.compiler)
+    implementation(libs.androidx.navigation.ui.ktx)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
