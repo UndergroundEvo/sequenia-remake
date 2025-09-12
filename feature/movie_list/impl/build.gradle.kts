@@ -42,10 +42,15 @@ android {
 dependencies {
     implementation(project(":feature:movie_list:api"))
     implementation(project(":core:domain"))
+    implementation(project(":core:ui"))
+    implementation(project(":common:logger"))
+    implementation(project(":common:vibration"))
+
 
     implementation(libs.koin.android)
     ksp(libs.koin.ksp.compiler)
     implementation(libs.coil)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.shimmer)
 

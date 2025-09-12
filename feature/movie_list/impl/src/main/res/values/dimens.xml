@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="grid_spacing">8dp</dimen>
+    <dimen name="header_spacing">8dp</dimen>
+    <dimen name="edge_grid_spacing">16dp</dimen>
+    <dimen name="progress_bar_thick">4dp</dimen>
+</resources>
