@@ -6,7 +6,7 @@
     app:startDestination="@id/film_list_fragment">
     <fragment
         android:id="@+id/film_list_fragment"
-        android:name="com.undergroundevo.feature.movie_list.impl.presentation.fragment.MovieListFragment"
+        android:name="com.undergroundevo.feature.movie_list.impl.presentation.fragment.FilmListFragment"
         android:label="@string/film_detail_fragment_label"
         tools:layout="@layout/fragment_film_list">
         <action
