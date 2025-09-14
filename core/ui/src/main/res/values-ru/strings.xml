@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="year_word">год</string>
+    <string name="no_rating">без рейтинга</string>
+    <string name="kinopoisk">Кинопоиск</string>
+</resources>

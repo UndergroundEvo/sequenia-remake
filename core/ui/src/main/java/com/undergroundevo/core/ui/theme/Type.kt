@@ -1,4 +1,4 @@
-package com.undergroundevo.seq_remake.ui.theme
+package com.undergroundevo.core.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
