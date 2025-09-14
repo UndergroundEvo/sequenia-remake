@@ -1,6 +1,8 @@
 package com.undergroundevo.source.network.impl.module
 
+import com.undergroundevo.source.network.api.repository.NetworkFilmsRepository
 import com.undergroundevo.source.network.impl.BuildConfig
+import com.undergroundevo.source.network.impl.repository.NetworkFilmsRepositoryImpl
 import com.undergroundevo.source.network.impl.service.FilmsService
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -112,4 +114,14 @@ val networkSourceModule = module {
     single {
         get<Retrofit>().create(FilmsService::class.java)
     }
+
+    /**
+     * Предоставляет синглтон [NetworkFilmsRepository].
+     *
+     * Создает и предоставляет репозиторий [NetworkFilmsRepository] для выполнения сетевых запросов.
+     * @property FilmsService retrofit сервис для выполнения запросов.
+     *
+     * @return Реализация [NetworkFilmsRepositoryImpl].
+     */
+    single<NetworkFilmsRepository> { NetworkFilmsRepositoryImpl(get()) }
 }
