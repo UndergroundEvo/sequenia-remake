@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="item_film_image_description">Обложка фильма</string>
+    <string name="film_list_fragment_label">Список кино</string>
+    <string name="snackbar_error_network_message">Ошибка подключения сети</string>
+    <string name="snackbar_error_button_text">ПОВТОРИТЬ</string>
+    <string name="header_placeholder">Заголовок</string>
+    <string name="genre_placeholder">Комедия</string>
+    <string name="genre_header">Жанры</string>
+    <string name="film_header">Фильмы</string>
+</resources>

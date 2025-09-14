@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="film_list_fragment_label">Movie List</string>
+    <string name="item_film_image_description">Movie poster</string>
+    <string name="snackbar_error_network_message">Network connection error</string>
+    <string name="snackbar_error_button_text">RETRY</string>
+    <string name="header_placeholder">Header</string>
+    <string name="genre_placeholder">Comedy</string>
+    <string name="genre_header">Genres</string>
+    <string name="film_header">Movies</string>
+</resources>
