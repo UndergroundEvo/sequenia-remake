@@ -18,7 +18,7 @@ import com.undergroundevo.feature.movie_list.api.mapper.FilmListRecycleViewMappe
 import com.undergroundevo.feature.movie_list.api.ui.listener.FilmListListener
 import com.undergroundevo.feature.movie_list.impl.R
 import com.undergroundevo.feature.movie_list.impl.databinding.FragmentFilmListBinding
-import com.undergroundevo.feature.movie_list.impl.presentation.fragment.MovieListFragment.Companion.SPAN_COUNT
+import com.undergroundevo.feature.movie_list.impl.presentation.fragment.FilmListFragment.Companion.SPAN_COUNT
 import com.undergroundevo.feature.movie_list.impl.presentation.recycleview.decoration.FilmListItemDecoration
 import com.undergroundevo.feature.movie_list.impl.presentation.recycleview.mapper.FilmListRecycleViewMapperImpl
 import com.undergroundevo.feature.movie_list.impl.presentation.recycleview.viewholder.FilmListScreenAdapter
@@ -38,13 +38,12 @@ import org.koin.core.parameter.parametersOf
  * @property navigator Экземпляр [AppNavigator], внедряемый с помощью Koin, для обработки навигации.
  * @property mainAdapter Адаптер для [RecyclerView], используемый для отображения различных типов элементов списка.
  */
-class MovieListFragment : FragmentEdgeToEdge(R.layout.fragment_film_list) {
+class FilmListFragment : FragmentEdgeToEdge(R.layout.fragment_film_list) {
     private var _binding: FragmentFilmListBinding? = null
     private val binding get() = _binding!!
     private val viewModel: FilmListViewmodel by viewModel()
     private val navigator: AppNavigator by inject { parametersOf(requireActivity()) }
     private lateinit var vibrationHelper: VibrationHelper
-
     private lateinit var mainAdapter: FilmListScreenAdapter
 
     companion object {
@@ -106,7 +105,6 @@ class MovieListFragment : FragmentEdgeToEdge(R.layout.fragment_film_list) {
                 return when (mainAdapter.getItemViewType(position)) {
                     FilmListScreenAdapter.TYPE_HEADER,
                     FilmListScreenAdapter.TYPE_GENRES -> SPAN_COUNT
-
                     FilmListScreenAdapter.TYPE_MOVIES -> 1
                     else -> throw IllegalArgumentException(
                         "Неверный viewType ${
@@ -190,9 +188,7 @@ class MovieListFragment : FragmentEdgeToEdge(R.layout.fragment_film_list) {
     private fun getFilmListScreenAdapter() = FilmListScreenAdapter(
         listener = object : FilmListListener {
             override fun onFilmClicked(film: Film) {
-                // Запускаем вибрацию в CoroutineScope, так как vibrateHaptic — suspend-функция
                 lifecycleScope.launch {
-                    // Вызываем haptic-эффект "лёгкий клик"
                     vibrationHelper.vibrateHaptic(VibrationEffect.EFFECT_CLICK)
                 }
                 navigator.navigateToFilmDetail(film)
@@ -200,7 +196,6 @@ class MovieListFragment : FragmentEdgeToEdge(R.layout.fragment_film_list) {
 
             override fun onGenreSelected(genre: String) {
                 lifecycleScope.launch {
-                    // Вызываем haptic-эффект "тяжёлый клик", чтобы выделить действие
                     vibrationHelper.vibrateHaptic(VibrationEffect.EFFECT_HEAVY_CLICK)
                 }
                 viewModel.onGenreSelected(genre)
@@ -220,7 +215,7 @@ class MovieListFragment : FragmentEdgeToEdge(R.layout.fragment_film_list) {
         )
 
         val snackbarView = snackbar.view
-
+        // сдвиг чтобы клавиши навигации не мешали
         val params = snackbarView.layoutParams as CoordinatorLayout.LayoutParams
         params.bottomMargin = 120
         snackbarView.layoutParams = params

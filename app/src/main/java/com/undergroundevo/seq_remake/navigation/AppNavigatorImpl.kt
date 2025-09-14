@@ -5,6 +5,7 @@ import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 import com.undergroundevo.core.domain.models.Film
 import com.undergroundevo.core.domain.navigation.AppNavigator
+import com.undergroundevo.core.domain.navigation.AppNavigator.Companion.FILM_KEY
 import com.undergroundevo.seq_remake.R
 import kotlinx.serialization.json.Json
 
@@ -13,7 +14,7 @@ class AppNavigatorImpl(
 ) : AppNavigator {
     override fun navigateToFilmDetail(film: Film) {
         val filmJson = Json.encodeToString(Film.serializer(), film)
-        val bundle = bundleOf("film_json" to filmJson)
+        val bundle = bundleOf(FILM_KEY to filmJson)
 
         val navController = activity
             .supportFragmentManager
