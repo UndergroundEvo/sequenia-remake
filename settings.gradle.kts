@@ -22,7 +22,7 @@ dependencyResolutionManagement {
 rootProject.name = "seq-remake"
 include(":app")
 include(":common:vibration")
-include(":common:utils")
+//include(":common:utils")
 include(":core:data")
 include(":core:domain")
 include(":source:network:api")
@@ -33,3 +33,4 @@ include(":feature:movie_list:impl")
 include(":feature:movie_detail:impl")
 include(":feature:movie_detail:api")
 include(":common:logger")
+//include(":core:navigation")

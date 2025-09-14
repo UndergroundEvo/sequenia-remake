@@ -1,0 +1,14 @@
+<resources>
+    <attr name="colorSelectedContainer" format="color" />
+    <attr name="colorOnSelectedContainer" format="color" />
+    <attr name="colorSelectedContainerContainer" format="color" />
+    <attr name="colorOnSelectedContainerContainer" format="color" />
+    <attr name="colorBackground" format="color" />
+    <attr name="colorOnBackground" format="color" />
+    <attr name="colorBackgroundContainer" format="color" />
+    <attr name="colorOnBackgroundContainer" format="color" />
+    <attr name="colorSnackbarBackground" format="color" />
+    <attr name="colorOnSnackbarBackground" format="color" />
+    <attr name="colorSnackbarBackgroundContainer" format="color" />
+    <attr name="colorOnSnackbarBackgroundContainer" format="color" />
+</resources>

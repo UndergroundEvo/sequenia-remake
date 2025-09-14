@@ -6,4 +6,5 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.jvm) apply false
     alias(libs.plugins.kotlinx.serialization) apply false
     alias(libs.plugins.google.devtools.ksp) apply false
+    alias(libs.plugins.androidx.navigation.safeargc) apply false
 }
